@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red de Aprendizaje — Plataforma Desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-inter size-normal">
+
+  <!-- HEADER DESKTOP -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-logo" aria-hidden="true">RA</div>
+      <div class="brand-info">
+        <h1 class="brand-title">Red de Aprendizaje</h1>
+        <span class="brand-subtitle">Ecosistema Educativo &amp; Gestión Colaborativa</span>
+      </div>
+    </div>
+
+    <nav class="segment-nav" aria-label="Segmentos principales">
+      <button class="nav-btn active" data-segment="seg-responsabilidades">
+        <span class="nav-badge">1</span>
+        Personas con responsabilidades
+      </button>
+      <button class="nav-btn" data-segment="seg-digitales">
+        <span class="nav-badge">2</span>
+        Personas con condiciones digitales
+      </button>
+      <button class="nav-btn" data-segment="seg-organizadores">
+        <span class="nav-badge">3</span>
+        Organizadores de encuentro
+      </button>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="desktop-container">
+
+    <!-- =========================================================
+         SEGMENTO 1: PERSONAS CON RESPONSABILIDADES
+         ========================================================= -->
+    <section id="seg-responsabilidades" class="segment-view active">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 1: Personas con responsabilidades</h2>
+          <p>Gestiona propuestas formativas, verifica requisitos, supervisa actividades y consulta cursos recomendados por IA.</p>
+        </div>
+        <div class="autosave-pill" id="global-autosave-indicator">
+          <span class="dot"></span> Autoguardado activo
+        </div>
+      </div>
+
+      <div class="grid-seg1">
+        <!-- Columna 1: Lista de Propuestas y Requisitos -->
+        <div class="panel-card">
+          <div class="panel-header navy-header">
+            <h3>Propuestas Formativas</h3>
+            <span class="header-count" id="propuestas-count">3 propuestas</span>
+          </div>
+          <div class="panel-body">
+            <ul id="lista-propuestas-s1" class="navy-list"></ul>
+          </div>
+        </div>
+
+        <!-- Columna 2: Lista de Actividades y Estado -->
+        <div class="panel-card">
+          <div class="panel-header navy-header">
+            <h3>Actividades Vinculadas</h3>
+            <span class="header-count" id="propuesta-activa-label">Propuesta #1</span>
+          </div>
+          <div class="panel-body">
+            <p class="helper-note">Haz clic en <strong>"Ver Tareas"</strong> para abrir la mini ventana con autoguardado automático.</p>
+            <ul id="lista-actividades-s1" class="navy-list"></ul>
+          </div>
+        </div>
+
+        <!-- Columna 3: IA Recomendadora de Cursos y Materiales -->
+        <div class="panel-card ai-card">
+          <div class="panel-header navy-header">
+            <h3>IA · Cursos y Materiales</h3>
+            <span class="ai-tag">Asistente</span>
+          </div>
+          <div class="panel-body">
+            <div class="ai-prompt-box">
+              <p>Analizar requisitos de: <strong id="ai-s1-target">Gestión de Tiempo para Líderes</strong></p>
+              <button id="btn-ai-cursos" class="btn-navy full-width">
+                Generar Cursos y Materiales con IA
+              </button>
+            </div>
+            <div id="ai-s1-output" class="ai-result-area">
+              <p class="muted-placeholder">Presiona el botón superior para que la IA recomiende cursos y materiales exactos para esta propuesta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 2: PERSONAS CON CONDICIONES DIGITALES
+         ========================================================= -->
+    <section id="seg-digitales" class="segment-view">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 2: Personas con condiciones digitales</h2>
+          <p>Propuestas adaptadas con asistencia inteligente para ajustar tipografía, escala de lectura y síntesis automática.</p>
+        </div>
+        <div class="accessibility-status" id="a11y-status-badge">
+          Fuente: Inter · Tamaño: Normal
+        </div>
+      </div>
+
+      <div class="grid-seg2">
+        <!-- Columna Izquierda: Lista de Propuestas -->
+        <div class="panel-card">
+          <div class="panel-header navy-header">
+            <h3>Propuestas de Inclusión Digital</h3>
+            <span class="header-count">Selecciona para resumir</span>
+          </div>
+          <div class="panel-body">
+            <ul id="lista-propuestas-s2" class="navy-list"></ul>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Panel IA de Accesibilidad y Resumen -->
+        <div class="panel-card ai-card">
+          <div class="panel-header navy-header">
+            <h3>IA · Accesibilidad y Síntesis</h3>
+            <span class="ai-tag">Asistente Adaptativo</span>
+          </div>
+          <div class="panel-body">
+
+            <!-- Ajuste de Tamaño de Letra -->
+            <div class="control-group">
+              <label class="control-label">1. Tamaño de letras (IA Visual)</label>
+              <div class="btn-group-row">
+                <button class="btn-navy-outline size-btn" data-size="size-small">A- Compacto</button>
+                <button class="btn-navy-outline size-btn active" data-size="size-normal">A Normal</button>
+                <button class="btn-navy-outline size-btn" data-size="size-large">A+ Grande</button>
+                <button class="btn-navy-outline size-btn" data-size="size-xlarge">A++ Máximo</button>
+              </div>
+            </div>
+
+            <!-- Ajuste de Tipografía -->
+            <div class="control-group">
+              <label class="control-label">2. Tipografía recomendada por IA</label>
+              <div class="btn-group-grid">
+                <button class="btn-navy-outline font-btn active" data-font="font-inter">Inter (Estándar limpio)</button>
+                <button class="btn-navy-outline font-btn" data-font="font-atkinson">Atkinson (Baja visión / Dislexia)</button>
+                <button class="btn-navy-outline font-btn" data-font="font-merriweather">Merriweather (Lectura pausada)</button>
+                <button class="btn-navy-outline font-btn" data-font="font-mono">Space Mono (Alto contraste)</button>
+              </div>
+            </div>
+
+            <!-- Generador de Resumen IA -->
+            <div class="control-group">
+              <label class="control-label">3. Resumen inteligente de propuesta</label>
+              <div class="ai-prompt-box">
+                <p>Propuesta seleccionada: <strong id="ai-s2-target">Alfabetización Digital Básica</strong></p>
+                <button id="btn-ai-resumen-s2" class="btn-navy full-width">
+                  Resumir Propuesta en Lectura Fácil
+                </button>
+              </div>
+              <div id="ai-s2-output" class="ai-result-area">
+                <p class="muted-placeholder">Selecciona una propuesta de la lista y solicita su resumen accesible.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEGMENTO 3: ORGANIZADORES DE ENCUENTRO
+         ========================================================= -->
+    <section id="seg-organizadores" class="segment-view">
+      <div class="segment-banner">
+        <div>
+          <h2>Segmento 3: Organizadores de encuentro</h2>
+          <p>Configura encuentros presenciales o híbridos, gestiona asistencia y genera recursos didácticos según el perfil de los participantes.</p>
+        </div>
+        <button id="btn-abrir-crear-encuentro" class="btn-navy btn-lg">
+          + Crear Encuentro
+        </button>
+      </div>
+
+      <!-- Zona de Alertas por Cambio de Ubicación -->
+      <div id="ubicacion-alert-container" class="alert-banner hidden" role="alert">
+        <div class="alert-content">
+          <span class="alert-badge">ALERTA DE UBICACIÓN</span>
+          <span id="ubicacion-alert-text">La ubicación del encuentro ha sido modificada.</span>
+        </div>
+        <button id="btn-cerrar-alerta" class="btn-close-alert" title="Cerrar alerta">&times;</button>
+      </div>
+
+      <div class="grid-seg3">
+        <!-- Resumen del Encuentro Configurado y Lista de Asistentes -->
+        <div class="panel-card">
+          <div class="panel-header navy-header">
+            <h3>Detalles del Encuentro &amp; Asistencia</h3>
+            <button id="btn-editar-encuentro-inline" class="btn-light-sm">Editar Encuentro</button>
+          </div>
+          <div class="panel-body">
+            <div class="encuentro-summary-box" id="encuentro-info-display">
+              <div class="info-item">
+                <span class="info-label">Nombre del Encuentro:</span>
+                <strong id="disp-enc-nombre">Encuentro Regional de Aprendizaje Colaborativo</strong>
+              </div>
+              <div class="info-row-3">
+                <div class="info-item">
+                  <span class="info-label">Fecha:</span>
+                  <strong id="disp-enc-fecha">2026-12-18</strong>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Hora:</span>
+                  <strong id="disp-enc-hora">10:00</strong>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Ubicación:</span>
+                  <strong id="disp-enc-ubicacion">Auditorio Central - Pabellón B</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-divider">
+              <h4>Participantes Registrados (<span id="count-participantes">2</span>)</h4>
+            </div>
+            <ul id="lista-participantes-s3" class="navy-list"></ul>
+          </div>
+        </div>
+
+        <!-- Panel IA: Resumen de Experiencia y Sugerencia de Materiales -->
+        <div class="panel-card ai-card">
+          <div class="panel-header navy-header">
+            <h3>IA · Análisis de Participantes &amp; Material</h3>
+            <span class="ai-tag">Asistente Pedagógico</span>
+          </div>
+          <div class="panel-body">
+            <p class="helper-note">La IA sintetiza la experiencia de cada asistente registrado y recomienda el material exacto a preparar para el encuentro.</p>
+            <button id="btn-ai-participantes" class="btn-navy full-width">
+              Analizar Experiencias y Sugerir Materiales
+            </button>
+            <div id="ai-s3-output" class="ai-result-area">
+              <p class="muted-placeholder">Registra participantes desde "Crear Encuentro" y ejecuta el análisis inteligente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MINI VENTANA MODAL 1: TAREAS DE ACTIVIDAD CON AUTOGUARDADO
+       ========================================================= -->
+  <div id="modal-tareas" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-tareas-title">
+    <div class="modal-window mini-window">
+      <div class="modal-header navy-header">
+        <div>
+          <h3 id="modal-tareas-title">Tareas de la Actividad</h3>
+          <small id="modal-tareas-subtitle">Actividad seleccionada</small>
+        </div>
+        <button class="modal-close" data-close="modal-tareas">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="autosave-bar">
+          <span id="modal-autosave-status">Todos los cambios guardados automáticamente</span>
+        </div>
+
+        <div class="add-task-row">
+          <input type="text" id="input-nueva-tarea" placeholder="Escribe una nueva tarea y presiona Enter o Agregar..." />
+          <button id="btn-agregar-tarea" class="btn-navy">Agregar</button>
+        </div>
+
+        <ul id="lista-tareas-modal" class="task-checklist"></ul>
+
+        <div class="notes-box">
+          <label for="textarea-notas-actividad">Notas rápidas de seguimiento (autoguardado):</label>
+          <textarea id="textarea-notas-actividad" rows="3" placeholder="Escribe observaciones o avances de esta actividad..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-navy" data-close="modal-tareas">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VENTANA MODAL 2: CREAR / EDITAR ENCUENTRO + ASISTENCIA
+       ========================================================= -->
+  <div id="modal-encuentro" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-encuentro-title">
+    <div class="modal-window large-window">
+      <div class="modal-header navy-header">
+        <h3 id="modal-encuentro-title">Configurar Encuentro y Formulario de Asistencia</h3>
+        <button class="modal-close" data-close="modal-encuentro">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-two-cols">
+          <!-- Izquierda: Datos del Encuentro -->
+          <div class="form-section">
+            <h4>1. Datos del Encuentro</h4>
+            <div class="field-group">
+              <label for="enc-nombre">Nombre del encuentro</label>
+              <input type="text" id="enc-nombre" placeholder="Ej. Taller de Innovación Educativa" />
+            </div>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="enc-fecha">Fecha</label>
+                <input type="date" id="enc-fecha" />
+              </div>
+              <div class="field-group">
+                <label for="enc-hora">Hora</label>
+                <input type="time" id="enc-hora" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="enc-ubicacion">Ubicación (genera alerta al modificar)</label>
+              <input type="text" id="enc-ubicacion" placeholder="Ej. Sala Virtual Zoom / Sede Norte" />
+              <small class="field-hint">Cualquier cambio en este campo disparará una alerta inmediata.</small>
+            </div>
+            <button id="btn-guardar-encuentro" class="btn-navy full-width">Guardar Datos del Encuentro</button>
+          </div>
+
+          <!-- Derecha: Formulario de Asistencia -->
+          <div class="form-section">
+            <h4>2. Formulario de Asistencia</h4>
+            <form id="form-asistencia">
+              <div class="field-group">
+                <label for="part-nombres">Nombres y Apellidos</label>
+                <input type="text" id="part-nombres" required placeholder="Ej. Camila Mendoza Ríos" />
+              </div>
+              <div class="field-group">
+                <label for="part-dni">DNI</label>
+                <input type="text" id="part-dni" required maxlength="12" placeholder="Ej. 72489103" />
+              </div>
+              <div class="field-group">
+                <label for="part-experiencia">Experiencia del participante</label>
+                <textarea id="part-experiencia" rows="3" required placeholder="Describe su experiencia previa, rol o conocimientos..."></textarea>
+              </div>
+              <button type="submit" class="btn-navy full-width">+ Registrar Asistente</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-navy-outline" data-close="modal-encuentro">Cerrar Ventana</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
